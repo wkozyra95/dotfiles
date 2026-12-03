@@ -86,6 +86,25 @@ func Suspend() error {
 		Run()
 }
 
+// KeepAwakeFile blocks the NAS's presence-suspend timer while it exists; it is
+// in /run, so it is gone after a reboot. Keep in sync with
+// nix/hosts/home-nas/presence-suspend.nix.
+const KeepAwakeFile = "/run/keep-awake"
+
+// SetKeepAwake creates KeepAwakeFile. Runs on the NAS itself; sudo prompts
+// for the password.
+func SetKeepAwake() error {
+	return exec.Command().WithStdio().WithSudo().Args("touch", KeepAwakeFile).Run()
+}
+
+// RemoteKeepAwake runs `mycli nas keep-awake` on the NAS over SSH, with a TTY
+// so its sudo can prompt.
+func RemoteKeepAwake() error {
+	return exec.Command().WithStdio().
+		Args("ssh", "-t", sshTarget(), "mycli", "nas", "keep-awake").
+		Run()
+}
+
 // Rebuild builds the NAS configuration from the local dotfiles checkout and
 // activates it on the NAS. Nothing is built on the NAS itself.
 func Rebuild(dotfilesDir string) error {

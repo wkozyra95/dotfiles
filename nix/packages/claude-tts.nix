@@ -23,11 +23,11 @@ let
   ];
 in
 # Reads Claude Code replies aloud. Wired up as hooks in ~/.claude/settings.json:
-#   Stop             -> claude-tts hook-stop    (speak the reply, if enabled)
-#   UserPromptSubmit -> claude-tts hook-prompt  (cut off the previous reply)
-# Enabled per session, either at launch (CLAUDE_TTS=1, the `claude-voice` shell
-# alias) or mid-session with the /tts skill, which runs
-# `claude-tts toggle <session id>`. A per-session toggle overrides CLAUDE_TTS.
+  #   Stop             -> claude-tts hook-stop    (speak the reply, if enabled)
+  #   UserPromptSubmit -> claude-tts hook-prompt  (cut off the previous reply)
+  # Enabled per session, either at launch (CLAUDE_TTS=1, the `claude-voice` shell
+  # alias) or mid-session with the /tts skill, which runs
+  # `claude-tts toggle <session id>`. A per-session toggle overrides CLAUDE_TTS.
 pkgs.writeShellApplication {
   name = "claude-tts";
   runtimeInputs = with pkgs; [ piper-tts pipewire jq gnused coreutils util-linux ];
