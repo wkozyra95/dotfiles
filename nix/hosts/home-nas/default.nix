@@ -55,6 +55,19 @@ nixpkgs.lib.nixosSystem {
         ];
       };
 
+      # The node-local image registry (nas-config: infrastructure/registry)
+      # serves plain HTTP on 127.0.0.1:5000; tell k3s's containerd to pull
+      # localhost:5000/... images over HTTP. k3s only reads this at startup.
+      environment.etc."rancher/k3s/registries.yaml".text = ''
+        mirrors:
+          "localhost:5000":
+            endpoint:
+              - "http://localhost:5000"
+      '';
+      systemd.services.k3s.restartTriggers = [
+        config.environment.etc."rancher/k3s/registries.yaml".source
+      ];
+
       services.tailscale = {
         enable = true;
         useRoutingFeatures = "both";
